@@ -2,6 +2,7 @@
 
 import secrets
 from datetime import UTC, datetime, timedelta
+from urllib.parse import urlencode
 
 from fastapi import APIRouter, Form, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
@@ -64,7 +65,7 @@ async def request_magic_link(
 
         # Redirect to check-email page
         return RedirectResponse(
-            url=f"/auth/check-email?email={email}",
+            url=f"/auth/check-email?{urlencode({'email': email}, safe='@')}",
             status_code=303,  # POST-redirect-GET
         )
     except Exception as e:  # pylint: disable=broad-exception-caught
